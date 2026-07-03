@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台灣小日曆</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 頂部導覽列 -->
+    <header class="header">
+      <h1 class="header-title">台灣小日曆</h1>
+      <button id="btn-settings" class="btn-icon" title="設定">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M10 13a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M17.4 12.3a1.4 1.4 0 00.28 1.55l.05.05a1.7 1.7 0 11-2.4 2.4l-.05-.05a1.4 1.4 0 00-1.55-.28 1.4 1.4 0 00-.85 1.28v.15a1.7 1.7 0 11-3.4 0v-.08a1.4 1.4 0 00-.92-1.28 1.4 1.4 0 00-1.55.28l-.05.05a1.7 1.7 0 11-2.4-2.4l.05-.05a1.4 1.4 0 00.28-1.55 1.4 1.4 0 00-1.28-.85h-.15a1.7 1.7 0 110-3.4h.08a1.4 1.4 0 001.28-.92 1.4 1.4 0 00-.28-1.55l-.05-.05a1.7 1.7 0 112.4-2.4l.05.05a1.4 1.4 0 001.55.28h.07a1.4 1.4 0 00.85-1.28v-.15a1.7 1.7 0 113.4 0v.08a1.4 1.4 0 00.85 1.28 1.4 1.4 0 001.55-.28l.05-.05a1.7 1.7 0 112.4 2.4l-.05.05a1.4 1.4 0 00-.28 1.55v.07a1.4 1.4 0 001.28.85h.15a1.7 1.7 0 010 3.4h-.08a1.4 1.4 0 00-1.28.85z" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- 今日資訊 -->
+    <div class="today-info">
+      <span id="today-date"></span>
+      <span id="today-weekday"></span>
+    </div>
+
+    <!-- 月份導覽 -->
+    <div class="month-nav">
+      <button id="btn-prev" class="btn-nav" title="上個月">&#9664;</button>
+      <span id="month-label" class="month-label"></span>
+      <button id="btn-next" class="btn-nav" title="下個月">&#9654;</button>
+      <button id="btn-today" class="btn-today" title="回到今天">今天</button>
+    </div>
+
+    <!-- 星期標頭 -->
+    <div id="weekday-header" class="weekday-header"></div>
+
+    <!-- 日曆格子 -->
+    <div id="calendar-grid" class="calendar-grid"></div>
+
+    <!-- 假日提示 -->
+    <div id="holiday-tooltip" class="holiday-tooltip" style="display:none;"></div>
+
+    <!-- 設定抽屜 -->
+    <div id="settings-drawer" class="settings-drawer">
+      <div class="settings-content">
+        <div class="settings-header">
+          <h2>設定</h2>
+          <button id="btn-close-settings" class="btn-icon" title="關閉">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 一週起始日 -->
+        <div class="setting-group">
+          <label class="setting-label">一週起始日</label>
+          <select id="setting-week-start" class="setting-select">
+            <option value="0">星期日</option>
+            <option value="1">星期一</option>
+            <option value="6">星期六</option>
+          </select>
+        </div>
+
+        <!-- 顏色設定 -->
+        <div class="setting-group">
+          <label class="setting-label">今天標記顏色</label>
+          <input type="color" id="color-today" class="setting-color" value="#4285f4">
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">國定假日顏色</label>
+          <input type="color" id="color-holiday" class="setting-color" value="#e8a735">
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">週末底色</label>
+          <input type="color" id="color-weekend" class="setting-color" value="#8b2020">
+        </div>
+
+        <div class="settings-actions">
+          <button id="btn-reset-settings" class="btn-secondary">恢復預設</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

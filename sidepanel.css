@@ -1,0 +1,352 @@
+/* ===== CSS 變數（預設主題） ===== */
+:root {
+  --color-today: #4285f4;
+  --color-holiday: #e8a735;
+  --color-weekend: #8b2020;
+  --color-bg: #1a1a2e;
+  --color-surface: #16213e;
+  --color-surface-hover: #1f3056;
+  --color-text: #e0e0e0;
+  --color-text-muted: #8a8a9a;
+  --color-border: #2a2a4a;
+  --radius: 8px;
+}
+
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#app {
+  position: relative;
+  padding: 16px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+/* ===== Header ===== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-icon:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+/* ===== 今日資訊 ===== */
+.today-info {
+  text-align: center;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.today-info #today-date {
+  margin-right: 8px;
+}
+
+.today-info #today-weekday {
+  color: var(--color-today);
+  font-weight: 600;
+}
+
+/* ===== 月份導覽 ===== */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.month-label {
+  font-size: 16px;
+  font-weight: 600;
+  min-width: 120px;
+  text-align: center;
+}
+
+.btn-nav {
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  transition: background 0.2s;
+}
+
+.btn-nav:hover {
+  background: var(--color-surface-hover);
+}
+
+.btn-today {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-today);
+  cursor: pointer;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn-today:hover {
+  background: var(--color-surface-hover);
+}
+
+/* ===== 星期標頭 ===== */
+.weekday-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.weekday-cell {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 0;
+  color: var(--color-text-muted);
+}
+
+.weekday-cell.weekend {
+  color: var(--color-weekend);
+}
+
+/* ===== 日曆格子 ===== */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.day-cell {
+  position: relative;
+  text-align: center;
+  padding: 8px 4px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: default;
+  transition: background 0.15s;
+}
+
+.day-cell.other-month {
+  color: var(--color-text-muted);
+  opacity: 0.3;
+}
+
+.day-cell.weekend {
+  background: var(--color-weekend);
+  color: #f0d0d0;
+}
+
+.day-cell.weekend.other-month {
+  background: color-mix(in srgb, var(--color-weekend) 30%, transparent);
+}
+
+.day-cell.holiday {
+  background: var(--color-holiday);
+  color: #1a1a2e;
+  font-weight: 700;
+}
+
+.day-cell.holiday.other-month {
+  background: color-mix(in srgb, var(--color-holiday) 30%, transparent);
+  color: var(--color-text-muted);
+}
+
+.day-cell.today {
+  outline: 2px solid var(--color-today);
+  outline-offset: -2px;
+  font-weight: 700;
+  color: var(--color-today);
+}
+
+.day-cell.today.weekend,
+.day-cell.today.holiday {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+.day-cell:not(.other-month):hover {
+  background: var(--color-surface-hover);
+}
+
+.day-cell.weekend:not(.other-month):hover {
+  background: color-mix(in srgb, var(--color-weekend) 80%, #fff);
+}
+
+.day-cell.holiday:not(.other-month):hover {
+  background: color-mix(in srgb, var(--color-holiday) 80%, #fff);
+}
+
+/* 假日小點標記 */
+.day-cell .holiday-dot {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-holiday);
+}
+
+.day-cell.holiday .holiday-dot {
+  background: #1a1a2e;
+}
+
+/* ===== 假日 Tooltip ===== */
+.holiday-tooltip {
+  position: fixed;
+  background: var(--color-surface);
+  border: 1px solid var(--color-holiday);
+  color: var(--color-text);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 100;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* ===== 設定抽屜 ===== */
+.settings-drawer {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg);
+  z-index: 200;
+  transition: right 0.3s ease;
+  overflow-y: auto;
+}
+
+.settings-drawer.open {
+  right: 0;
+}
+
+.settings-content {
+  padding: 16px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.settings-header h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.setting-group {
+  margin-bottom: 20px;
+}
+
+.setting-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--color-text-muted);
+}
+
+.setting-select {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.setting-select:focus {
+  outline: none;
+  border-color: var(--color-today);
+}
+
+.setting-color {
+  width: 48px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  cursor: pointer;
+  background: none;
+  padding: 2px;
+}
+
+.setting-color::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.setting-color::-webkit-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+
+.settings-actions {
+  margin-top: 32px;
+}
+
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-secondary:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
